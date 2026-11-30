@@ -196,7 +196,7 @@
   }
 
   /* ---------------------------------------------------------- tool 6 · H2 fuel-cell CHP */
-  var H2_MODELS = [7.5, 10, 15, 20, 30, 50, 75, 100];
+  var H2_MODELS = [5.5, 7.5, 10, 15, 20, 30, 50, 75, 100, 150, 250, 500, 1000];
 
   function tool6() {
     var kw = val("t6_kw"), ch4pct = val("t6_ch4pct", 97), eff = val("t6_eff", 42),
@@ -234,7 +234,7 @@
     var costKWh = gen > 0 ? (capex * crf + omCost + gasCost) / gen : 0;
     var co2 = gen / 1000 * 0.60;
 
-    set("t6_model", (pick === 7.5 ? "7.5" : nf(pick, 0)) + " kW" + (share > 1.05 ? " × " + Math.ceil(share) + " units" : ""));
+    set("t6_model", (pick === 5.5 ? "5.5" : nf(pick, 0)) + " kW" + (share > 1.05 ? " × " + Math.ceil(share) + " units" : ""));
     set("t6_fuel", nf(fuel, 1) + " kW");
     set("t6_ch4", nf(ch4, 2) + " Nm³/h");
     set("t6_raw", nf(raw, 1) + " Nm³/h");
@@ -258,8 +258,8 @@
     var msgs = [];
     if (eff + heat > 90) msgs.push("Combined efficiency above 90% is not achievable for a reformer + fuel cell: check both assumptions.");
     if (eff > 48) msgs.push("Electrical efficiency above 48% assumes a large SOFC; a reformer + PEM/PAFC unit is 40–45%.");
-    if (kw > 100) msgs.push("Above 100 kW this range stops — " + Math.ceil(share) + " units in parallel, or a gas-engine CHP.");
-    if (kw > 0 && kw < 7.5) msgs.push("Below 7.5 kW the fixed balance-of-plant dominates the price — one shared unit for several houses is usually cheaper.");
+    if (kw > 1000) msgs.push("Above 1,000 kW this range stops — " + Math.ceil(share) + " units in parallel, or a gas-engine CHP.");
+    if (kw > 0 && kw < 5.5) msgs.push("Below 5.5 kW the fixed balance-of-plant dominates the price — one shared unit for several houses is usually cheaper.");
     if (ch4pct < 90) msgs.push("Fuel gas below 90% methane needs the integrated purification front end: price at RM 19,500/kW, not RM 10,000/kW.");
     if (net <= 0) msgs.push("Negative annual benefit: fuel plus O&M costs more than the power and heat it replaces. Change the fuel cost or the avoided cost — nothing else in the model fixes it.");
     if (heatP === 0 && heatKW > 0) msgs.push("Heat is valued at zero: the 43% heat output is being thrown away, which is half the reason to buy a CHP.");

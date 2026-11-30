@@ -227,7 +227,7 @@ if(f==="mobile"||f==="desktop"){document.cookie=K+"="+f+";path=/;max-age=3153600
       </div>
       <div class="calc">
         <div class="calc-form">
-          <div class="field"><label for="t6_kw">目标发电功率（kW）</label><input id="t6_kw" type="number" value="50" step="2.5" min="0"><div class="hint">单机 7.5–100 kW；更大负荷多台并联。</div></div>
+          <div class="field"><label for="t6_kw">目标发电功率（kW）</label><input id="t6_kw" type="number" value="50" step="2.5" min="0"><div class="hint">单机 5.5–1,000 kW；更大负荷多台并联。</div></div>
           <div class="field"><label for="t6_ch4pct">燃料气甲烷含量（%）</label><input id="t6_ch4pct" type="number" value="97" step="1" min="50" max="99"><div class="hint">瓶装生物天然气填 97；配一体化净化的原沼气填 60。</div></div>
           <div class="field"><label for="t6_eff">发电效率（%）</label><input id="t6_eff" type="number" value="42" step="0.5" min="25" max="60"><div class="hint">厂家保证值 42%（额定出力、低热值口径）。</div></div>
           <div class="field"><label for="t6_heat">可回收余热（占燃料）</label><input id="t6_heat" type="number" value="43" step="1" min="0" max="60"><div class="hint">温升 50 K，20 → 70 ℃ 热水。</div></div>
@@ -281,7 +281,7 @@ if(f==="mobile"||f==="desktop"){document.cookie=K+"="+f+";path=/;max-age=3153600
         <div class="calc-form">
           <div class="field"><label for="t7_cool">所需制冷负荷（kW）</label><input id="t7_cool" type="number" value="120" step="10" min="0"><div class="hint">办公、化验与员工宿舍；不含工艺冷却。</div></div>
           <div class="field"><label for="t7_cop">制冷 COP（燃气低热值口径）</label><input id="t7_cop" type="number" value="1.0" step="0.05" min="0.5" max="1.6"><div class="hint">发动机直驱类：0.95–1.15，随环温与部分负荷变化。</div></div>
-          <div class="field"><label for="t7_ch4pct">燃料气甲烷含量（%）</label><input id="t7_ch4pct" type="number" value="97" step="1" min="50" max="99"><div class="hint">标准燃料为 97% 生物天然气；原沼气要折减功率并缩短保养间隔。</div></div>
+          <div class="field"><label for="t7_ch4pct">燃料气甲烷含量（%）</label><input id="t7_ch4pct" type="number" value="97" step="1" min="50" max="99"><div class="hint">60%–97% 甲烷都能用；60% 原沼气体积约为 1.67 倍，功率略有折减，保养间隔缩短。</div></div>
           <div class="field"><label for="t7_load">平均负荷率（%）</label><input id="t7_load" type="number" value="85" step="1" min="10" max="100"></div>
           <div class="field"><label for="t7_hours">年运行小时</label><input id="t7_hours" type="number" value="8000" step="100" min="0" max="8760"></div>
           <div class="field"><label for="t7_capex">设备单价（马币/kW 冷量）</label><input id="t7_capex" type="number" value="2500" step="100" min="0"><div class="hint">参考 RM 2,500/kW 冷量，不含安装。</div></div>
@@ -338,7 +338,7 @@ if(f==="mobile"||f==="desktop"){document.cookie=K+"="+f+";path=/;max-age=3153600
       <button type="button" class="m-sheet-x" data-close aria-label="关闭">✕</button>
     </div>
     <div class="m-sheet-list">
-<a class="m-sheet-item" href="biomethane.html"><span class="t"><strong>生物天然气 / Bio-CNG</strong><small>提纯至 97% 甲烷</small></span><span class="chev">›</span></a><a class="m-sheet-item" href="hydrogen-chp.html"><span class="t"><strong>氢能热电联供</strong><small>7.5 – 100 kW · 燃料电池</small></span><span class="chev">›</span></a><a class="m-sheet-item" href="bhp.html"><span class="t"><strong>沼气热泵空调 BHP</strong><small>30 – 480 kW · 燃气机驱动</small></span><span class="chev">›</span></a><a class="m-sheet-item" href="biogas-to-power.html"><span class="t"><strong>沼气发电站</strong><small>300 kW – 2 MW · POME 沼气</small></span><span class="chev">›</span></a><a class="m-sheet-item" href="equipment.html"><span class="t"><strong>设备与供货范围</strong><small>供货界限 · 谁做什么</small></span><span class="chev">›</span></a><a class="m-sheet-item is-cur" href="calculator.html"><span class="t"><strong>工程测算工具</strong><small>气量、功率与负荷测算</small></span><span class="chev">›</span></a><a class="m-sheet-item" href="about.html"><span class="t"><strong>关于 KSTS</strong><small>沙巴 · 2009 年起</small></span><span class="chev">›</span></a><a class="m-sheet-item" href="contact.html"><span class="t"><strong>联系我们</strong><small>三个工作日内回复</small></span><span class="chev">›</span></a>
+<a class="m-sheet-item" href="biomethane.html"><span class="t"><strong>生物天然气 / Bio-CNG</strong><small>提纯至 97% 甲烷</small></span><span class="chev">›</span></a><a class="m-sheet-item" href="hydrogen-chp.html"><span class="t"><strong>氢能热电联供</strong><small>5.5 – 1,000 kW · 燃料电池</small></span><span class="chev">›</span></a><a class="m-sheet-item" href="bhp.html"><span class="t"><strong>沼气热泵空调 BHP</strong><small>30 – 480 kW · 燃气机驱动</small></span><span class="chev">›</span></a><a class="m-sheet-item" href="biogas-to-power.html"><span class="t"><strong>沼气发电站</strong><small>300 kW – 2 MW · POME 沼气</small></span><span class="chev">›</span></a><a class="m-sheet-item" href="equipment.html"><span class="t"><strong>设备与供货范围</strong><small>供货界限 · 谁做什么</small></span><span class="chev">›</span></a><a class="m-sheet-item is-cur" href="calculator.html"><span class="t"><strong>工程测算工具</strong><small>气量、功率与负荷测算</small></span><span class="chev">›</span></a><a class="m-sheet-item" href="about.html"><span class="t"><strong>关于 KSTS</strong><small>沙巴 · 2009 年起</small></span><span class="chev">›</span></a><a class="m-sheet-item" href="contact.html"><span class="t"><strong>联系我们</strong><small>三个工作日内回复</small></span><span class="chev">›</span></a>
     </div>
   </div>
 </div>

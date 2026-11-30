@@ -267,7 +267,7 @@ if(t!==path){var q=location.search.replace(/([?&])view=[^&]*/g,"$1").replace(/[?
       </div>
       <div class="calc">
         <div class="calc-form">
-          <div class="field"><label for="t6_kw">Output elektrik diperlukan (kW)</label><input id="t6_kw" type="number" value="50" step="2.5" min="0"><div class="hint">Julat 7.5–100 kW per unit; selari untuk lebih besar.</div></div>
+          <div class="field"><label for="t6_kw">Output elektrik diperlukan (kW)</label><input id="t6_kw" type="number" value="50" step="2.5" min="0"><div class="hint">Julat 5.5–1,000 kW per unit; selari untuk lebih besar.</div></div>
           <div class="field"><label for="t6_ch4pct">Metana dalam gas bahan api (%)</label><input id="t6_ch4pct" type="number" value="97" step="1" min="50" max="99"><div class="hint">97% untuk biometana botol; 60% jika biogas mentah dengan penulenan bersepadu.</div></div>
           <div class="field"><label for="t6_eff">Kecekapan elektrik (%)</label><input id="t6_eff" type="number" value="42" step="0.5" min="25" max="60"><div class="hint">Jaminan pengeluar 42% pada output terkadar (LHV).</div></div>
           <div class="field"><label for="t6_heat">Haba boleh pulih (% bahan api)</label><input id="t6_heat" type="number" value="43" step="1" min="0" max="60"><div class="hint">Kenaikan 50 K, air panas 20 → 70 °C.</div></div>
@@ -321,7 +321,7 @@ if(t!==path){var q=location.search.replace(/([?&])view=[^&]*/g,"$1").replace(/[?
         <div class="calc-form">
           <div class="field"><label for="t7_cool">Beban penyejukan diperlukan (kW)</label><input id="t7_cool" type="number" value="120" step="10" min="0"><div class="hint">Pejabat, makmal dan perumahan pekerja; kecuali penyejukan proses.</div></div>
           <div class="field"><label for="t7_cop">COP penyejukan atas LHV bahan api</label><input id="t7_cop" type="number" value="1.0" step="0.05" min="0.5" max="1.6"><div class="hint">Kelas dipacu enjin: 0.95–1.15 bergantung ambien dan beban separa.</div></div>
-          <div class="field"><label for="t7_ch4pct">Metana dalam gas bahan api (%)</label><input id="t7_ch4pct" type="number" value="97" step="1" min="50" max="99"><div class="hint">Biometana 97% ialah bahan api standard; biogas mentah perlu penurunan kuasa dan selang servis lebih pendek.</div></div>
+          <div class="field"><label for="t7_ch4pct">Metana dalam gas bahan api (%)</label><input id="t7_ch4pct" type="number" value="97" step="1" min="50" max="99"><div class="hint">60% hingga 97% CH₄ kedua-duanya boleh. Pada 60% isipadu gas kira-kira 1.67×, output diturunkan sedikit dan selang servis lebih pendek.</div></div>
           <div class="field"><label for="t7_load">Faktor beban purata (%)</label><input id="t7_load" type="number" value="85" step="1" min="10" max="100"></div>
           <div class="field"><label for="t7_hours">Jam operasi setahun</label><input id="t7_hours" type="number" value="8000" step="100" min="0" max="8760"></div>
           <div class="field"><label for="t7_capex">Harga peralatan (RM per kW penyejukan)</label><input id="t7_capex" type="number" value="2500" step="100" min="0"><div class="hint">Indikatif RM 2,500/kW penyejukan, pemasangan tidak termasuk.</div></div>

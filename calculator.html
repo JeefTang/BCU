@@ -267,7 +267,7 @@ if(t!==path){var q=location.search.replace(/([?&])view=[^&]*/g,"$1").replace(/[?
       </div>
       <div class="calc">
         <div class="calc-form">
-          <div class="field"><label for="t6_kw">Electrical output required (kW)</label><input id="t6_kw" type="number" value="50" step="2.5" min="0"><div class="hint">Range 7.5–100 kW per unit; parallel units above that.</div></div>
+          <div class="field"><label for="t6_kw">Electrical output required (kW)</label><input id="t6_kw" type="number" value="50" step="2.5" min="0"><div class="hint">Range 5.5–1,000 kW per unit; parallel units above that.</div></div>
           <div class="field"><label for="t6_ch4pct">Methane in fuel gas (%)</label><input id="t6_ch4pct" type="number" value="97" step="1" min="50" max="99"><div class="hint">97% for bottled biomethane; 60% if raw biogas with the integrated purification front end.</div></div>
           <div class="field"><label for="t6_eff">Electrical efficiency (%)</label><input id="t6_eff" type="number" value="42" step="0.5" min="25" max="60"><div class="hint">Manufacturer guarantee 42% at rated output (LHV).</div></div>
           <div class="field"><label for="t6_heat">Recoverable heat (% of fuel)</label><input id="t6_heat" type="number" value="43" step="1" min="0" max="60"><div class="hint">50 K rise, 20 → 70 °C hot water.</div></div>
@@ -321,7 +321,7 @@ if(t!==path){var q=location.search.replace(/([?&])view=[^&]*/g,"$1").replace(/[?
         <div class="calc-form">
           <div class="field"><label for="t7_cool">Cooling load required (kW)</label><input id="t7_cool" type="number" value="120" step="10" min="0"><div class="hint">Offices, laboratory and worker housing; exclude process cooling.</div></div>
           <div class="field"><label for="t7_cop">Cooling COP on fuel LHV</label><input id="t7_cop" type="number" value="1.0" step="0.05" min="0.5" max="1.6"><div class="hint">Engine-driven class: 0.95–1.15 depending on ambient and part load.</div></div>
-          <div class="field"><label for="t7_ch4pct">Methane in fuel gas (%)</label><input id="t7_ch4pct" type="number" value="97" step="1" min="50" max="99"><div class="hint">97% biomethane is the standard fuel; raw biogas needs derating and shorter service intervals.</div></div>
+          <div class="field"><label for="t7_ch4pct">Methane in fuel gas (%)</label><input id="t7_ch4pct" type="number" value="97" step="1" min="50" max="99"><div class="hint">Anywhere from 60% CH₄ (raw mill biogas) to 97% (upgraded biomethane) works. At 60% the gas volume is about 1.67×, output derates slightly and service intervals shorten.</div></div>
           <div class="field"><label for="t7_load">Average load factor (%)</label><input id="t7_load" type="number" value="85" step="1" min="10" max="100"></div>
           <div class="field"><label for="t7_hours">Operating hours per year</label><input id="t7_hours" type="number" value="8000" step="100" min="0" max="8760"></div>
           <div class="field"><label for="t7_capex">Equipment price (RM per kW cooling)</label><input id="t7_capex" type="number" value="2500" step="100" min="0"><div class="hint">Indicative RM 2,500/kW cooling, installation excluded.</div></div>
