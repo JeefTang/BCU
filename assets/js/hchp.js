@@ -1,9 +1,9 @@
-/* KSTS hydrogen CHP calculators — methane reforming + fuel cell, 7.5–100 kW */
+/* KSTS hydrogen CHP calculators — methane reforming + fuel cell, 5.5–100 kW */
 (function () {
   "use strict";
 
   var CH4_KWH = 9.94;          // kWh per Nm³ CH4, LHV
-  var MODELS = [7.5, 10, 15, 20, 30, 50, 75, 100];
+  var MODELS = [5.5, 10, 15, 20, 30, 50, 75, 100];
   var PRICE_PER_KW = 10000;    // RM/kW FOB to Malaysia
   var GRID_EF = 0.60;          // t CO2 / MWh avoided, indicative Malaysia
 
