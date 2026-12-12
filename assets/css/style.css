@@ -43,8 +43,8 @@ header.site{
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
 .brand svg{flex:0 0 auto}
 .brand small{display:block;font-weight:600;font-size:10px;letter-spacing:.18em;color:var(--steel);text-transform:uppercase}
-.nav ul{display:flex;gap:15px;list-style:none;margin:0 0 0 auto;padding:0}
-.nav a{font-size:14.5px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.nav ul{display:flex;gap:9px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav a{font-size:13.6px;font-weight:600;color:var(--ink-2);white-space:nowrap}
 .nav a:hover{color:var(--accent)}
 .nav .cta{margin-left:8px}
 .btn{
@@ -269,9 +269,12 @@ form.enquiry input,form.enquiry textarea,form.enquiry select{
 }
 @media(max-width:1200px){
   .nav{gap:12px}
-  .nav ul{gap:12px}
-  .nav a{font-size:13.5px}
+  .nav ul{gap:8px}
+  .nav a{font-size:13.2px}
   .nav .cta{padding:11px 14px;font-size:13px;margin-left:0}
+}
+@media(max-width:1280px){
+  .view-switch{display:none}
 }
 @media(max-width:980px){
   .nav .cta{display:none}

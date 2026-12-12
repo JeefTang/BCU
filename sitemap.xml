@@ -127,6 +127,27 @@
     <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
+    <loc>https://jeeftang.github.io/BCU/ai-assistant.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeeftang.github.io/BCU/ai-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://jeeftang.github.io/BCU/ms/ai-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://jeeftang.github.io/BCU/zh/ai-assistant.html"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jeeftang.github.io/BCU/ms/ai-assistant.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeeftang.github.io/BCU/ai-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://jeeftang.github.io/BCU/ms/ai-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://jeeftang.github.io/BCU/zh/ai-assistant.html"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jeeftang.github.io/BCU/zh/ai-assistant.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeeftang.github.io/BCU/ai-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://jeeftang.github.io/BCU/ms/ai-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://jeeftang.github.io/BCU/zh/ai-assistant.html"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://jeeftang.github.io/BCU/calculator.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://jeeftang.github.io/BCU/calculator.html"/>
     <xhtml:link rel="alternate" hreflang="ms" href="https://jeeftang.github.io/BCU/ms/calculator.html"/>
