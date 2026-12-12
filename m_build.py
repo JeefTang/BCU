@@ -44,13 +44,15 @@ NAV_PAGES = [
     ("biomethane.html", "Biomethane &amp; bio-CNG", "Biometana &amp; bio-CNG", "生物天然气 / Bio-CNG",
      "Upgrading to 97% CH₄", "Peningkatan ke 97% CH₄", "提纯至 97% 甲烷"),
     ("hydrogen-chp.html", "Hydrogen CHP", "CHP hidrogen", "氢能热电联供",
-     "7.5 – 100 kW · fuel cell", "7.5 – 100 kW · sel bahan api", "7.5 – 100 kW · 燃料电池"),
+     "5.5 – 1,000 kW · fuel cell", "5.5 – 1,000 kW · sel bahan api", "5.5 – 1,000 kW · 燃料电池"),
     ("bhp.html", "BHP air-conditioning", "Penghawa dingin BHP", "沼气热泵空调 BHP",
      "30 – 480 kW · gas-engine driven", "30 – 480 kW · enjin gas", "30 – 480 kW · 燃气机驱动"),
     ("biogas-to-power.html", "Biogas power plant", "Loji kuasa biogas", "沼气发电站",
      "300 kW – 2 MW · POME biogas", "300 kW – 2 MW · biogas POME", "300 kW – 2 MW · POME 沼气"),
     ("equipment.html", "Equipment &amp; scope", "Peralatan &amp; skop", "设备与供货范围",
      "Battery limits · who does what", "Had skop · siapa buat apa", "供货界限 · 谁做什么"),
+    ("ai-assistant.html", "Local AI assistant", "Pembantu AI tempatan", "本地 AI 助理",
+     "On the mill desk", "Di meja kilang", "放在厂里"),
     ("calculator.html", "Engineering tools", "Alat kejuruteraan", "工程测算工具",
      "Gas, power and load sizing", "Saiz gas, kuasa dan beban", "气量、功率与负荷测算"),
     ("about.html", "About KSTS", "Tentang KSTS", "关于 KSTS",
@@ -65,18 +67,33 @@ UI = {
         "home": "Home", "solutions": "Solutions", "quote": "Get a study",
         "desktop": "Desktop", "sheet_title": "Solutions", "close": "Close",
         "foot": "Mobile edition", "langs": [("ms", "BM"), ("zh", "中文")],
+        "rel_title": "Related sites",
+        "rel": [
+            ("https://jeeftang.github.io/energy-calc-platform/en/", "Fluid machinery energy-saving calculator", "en"),
+            ("https://jeeftang.github.io/hongshi/", "HONGSHI — industrial pumps (export)", "en"),
+        ],
     },
     "ms": {
         "html": "ms", "brand_sub": "Biogas &amp; Biotenaga",
         "home": "Utama", "solutions": "Penyelesaian", "quote": "Minta kajian",
         "desktop": "Komputer", "sheet_title": "Penyelesaian", "close": "Tutup",
         "foot": "Edisi mudah alih", "langs": [("en", "EN"), ("zh", "中文")],
+        "rel_title": "Laman berkaitan",
+        "rel": [
+            ("https://jeeftang.github.io/energy-calc-platform/", "Kalkulator penjimatan tenaga jentera bendalir", "en"),
+            ("https://jeeftang.github.io/hongshi/", "HONGSHI — pam industri (eksport)", "en"),
+        ],
     },
     "zh": {
         "html": "zh", "brand_sub": "沼气与生物质能源",
         "home": "首页", "solutions": "解决方案", "quote": "申请评估",
         "desktop": "电脑版", "sheet_title": "解决方案", "close": "关闭",
         "foot": "手机版", "langs": [("en", "EN"), ("ms", "BM")],
+        "rel_title": "关联站点",
+        "rel": [
+            ("https://jeeftang.github.io/energy-calc-platform/", "流体机械节能测算工具", "en"),
+            ("https://jeeftang.github.io/hongshi/zh/", "HONGSHI 工业泵出口站", "zh"),
+        ],
     },
 }
 LANG_LABEL = {"en": "EN", "ms": "BM", "zh": "中文"}
@@ -310,15 +327,16 @@ def build_page(path, lang):
             continue
 
         tint = " tint" if "alt" in sec_cls else ""
+        anchor = f' id="{sec.get("id")}"' if sec.get("id") else ""
         head = section_heading(sec)
-        if i >= fold_after and head:
+        if i >= fold_after and head and "keep-open" not in sec_cls:
             inner_folded = re.sub(r"<h2>" + re.escape(esc(head)) + r"</h2>", "", inner, count=1)
             chunks.append(
-                f'<section class="m-sec{tint}"><details class="m-fold"><summary>{esc(head)}</summary>'
+                f'<section class="m-sec{tint}"{anchor}><details class="m-fold"><summary>{esc(head)}</summary>'
                 f'<div class="fold-body">{inner_folded}</div></details></section>'
             )
         else:
-            chunks.append(f'<section class="m-sec{tint}">{inner}</section>')
+            chunks.append(f'<section class="m-sec{tint}"{anchor}>{inner}</section>')
 
     return title, desc, "".join(chunks)
 
@@ -375,12 +393,19 @@ def page_shell(lang, slug, title, desc, content, src_dir, out_dir, canonical):
         f'<a class="fnavlink" href="{href}">{labels[0] if lang == "en" else (labels[1] if lang == "ms" else labels[2])}</a>'
         for href, *labels in NAV_PAGES[:5]
     )
+    rel_links = "".join(
+        f'<a href="{href}" hreflang="{hl}">{esc(label)}</a>'
+        for href, label, hl in ui["rel"]
+    )
 
     return f"""<!doctype html>
 <html lang="{ui['html']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* persist the mobile choice so desktop URLs keep redirecting to m/ */
+(function(){{try{{var K="bcu_view",p=new URLSearchParams(location.search),f=p.get("view");
+if(f==="mobile"||f==="desktop"){{document.cookie=K+"="+f+";path=/;max-age=31536000;SameSite=Lax";}}}}catch(e){{}}}})();</script>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canonical}">
@@ -401,6 +426,7 @@ def page_shell(lang, slug, title, desc, content, src_dir, out_dir, canonical):
 {content}
 <div class="mfoot">
   <div class="fnav">{foot_links}</div>
+  <div class="mrel"><p class="h">{ui['rel_title']}</p>{rel_links}</div>
   <p style="margin:0 0 8px">KSTS K. S. Technical Services · Sabah, Malaysia</p>
   <p style="margin:0"><a href="mailto:k.s.t.s_sabah@hotmail.com">k.s.t.s_sabah@hotmail.com</a> · <a href="tel:+60138833833">+60 13-883 3833</a></p>
   <p style="margin:8px 0 0;color:#6f8794">© 2026 · {ui['foot']}</p>

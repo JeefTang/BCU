@@ -124,6 +124,59 @@ def ai(lang):
   </div>
 </section>
 
+<section class="keep-open">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{L(lang,'Before you compare prices','Sebelum anda bandingkan harga','比价之前')}</p>
+      <h2>{L(lang,'You can price the hardware online. That is not what you are buying.','Anda boleh semak harga perkakasan dalam talian. Itu bukan yang anda beli.','硬件价格网上都能查。你买的不是硬件。')}</h2>
+      <p class="lead">{L(lang,
+        'Search Taobao, JD or Amazon and you will find compact computers and “AI boxes” at many prices. Compare them — then compare what actually arrives: configured for whose work, in whose language, supported by whom, and what happens to your files.',
+        'Cari di Taobao, JD atau Amazon dan anda akan jumpa komputer padat serta “kotak AI” pada pelbagai harga. Bandingkannya — kemudian bandingkan apa yang sebenarnya tiba: dikonfigurasi untuk kerja siapa, dalam bahasa siapa, disokong oleh siapa, dan apa yang berlaku kepada fail anda.',
+        '在淘宝、京东、亚马逊搜一圈，你一定能找到各种价位的小主机和“AI 盒子”。尽管去比——然后再比一件事：到手的东西是为谁的工作配好的、说谁的语言、出了问题谁管、你的文件去了哪里。')}</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{L(lang,'What you are comparing','Apa yang dibandingkan','比什么')}</th><th>{L(lang,'A box bought online','Kotak yang dibeli dalam talian','网上买一台盒子')}</th><th>{L(lang,'KSTS assistant','Pembantu KSTS','KSTS 助理')}</th></tr></thead>
+        <tbody>
+          <tr><td><b>{L(lang,'What arrives','Apa yang tiba','到手是什么')}</b></td><td>{L(lang,'Hardware, a manual, maybe a trial account','Perkakasan, manual, mungkin akaun percubaan','硬件、说明书，也许一个试用账号')}</td><td>{L(lang,'The same class of hardware, plus skills configured for mill work and your templates','Perkakasan kelas sama, ditambah kemahiran yang dikonfigurasi untuk kerja kilang dan templat anda','同类硬件，加上按油厂工作配好的技能和你的模板')}</td></tr>
+          <tr><td><b>{L(lang,'Who sets it up','Siapa yang menyediakannya','谁来装')}</b></td><td>{L(lang,'You, or whoever your IT person can find on a forum','Anda, atau sesiapa yang dicari pasukan IT anda di forum','你自己，或 IT 同事在网上找教程')}</td><td>{L(lang,'KSTS: one week of setup, half-day commissioning, 30-day review','KSTS: seminggu persediaan, pentauliahan separuh hari, semakan 30 hari','KSTS：一周配置、半天上线、30 天复盘')}</td></tr>
+          <tr><td><b>{L(lang,'Language','Bahasa','语言')}</b></td><td>{L(lang,'English or Chinese interface; Bahasa Malaysia rarely supported','Antara muka Inggeris atau Cina; Bahasa Malaysia jarang disokong','英文或中文界面，几乎不支持马来文')}</td><td>{L(lang,'English, Bahasa Malaysia and Chinese, including the documents it produces','Inggeris, Bahasa Malaysia dan Cina, termasuk dokumen yang dihasilkan','英文、马来文、中文，连产出的文档也是')}</td></tr>
+          <tr><td><b>{L(lang,'Mill context','Konteks kilang','油厂场景')}</b></td><td>{L(lang,'Generic chat: no POME, MPOB, DOSH or estate workflow','Chat generik: tiada POME, MPOB, DOSH atau aliran kerja estet','通用聊天，不懂 POME、MPOB、DOSH 和园丘流程')}</td><td>{L(lang,'Reports, minutes, drawings, quotations and maintenance history built around a mill','Laporan, minit mesyuarat, lukisan, sebut harga dan sejarah penyelenggaraan dibina untuk kilang','报告、纪要、图纸、报价、维修历史，都按油厂的做法搭')}</td></tr>
+          <tr><td><b>{L(lang,'Your documents','Dokumen anda','你的文件')}</b></td><td>{L(lang,'Depends on the app you install; usually uploaded to a cloud','Bergantung pada aplikasi yang anda pasang; biasanya dimuat naik ke awan','看你装什么软件，多数要传到云上')}</td><td>{L(lang,'Read and transcribed on the box; only the question text leaves, over TLS','Dibaca dan ditranskrip dalam kotak; hanya teks soalan keluar, melalui TLS','在本机读、在本机转写；只有提问的文字经 TLS 发出')}</td></tr>
+          <tr><td><b>{L(lang,'AI account and payment','Akaun AI dan pembayaran','AI 账号与付款')}</b></td><td>{L(lang,'You register, top up and pay a foreign provider','Anda mendaftar, tambah nilai dan bayar penyedia luar negara','你自己注册、充值、付外汇')}</td><td>{L(lang,'Included in the service; no model account, no foreign card, no token maths','Termasuk dalam perkhidmatan; tiada akaun model, tiada kad asing, tiada kiraan token','含在服务里：不用模型账号、不用外币卡、不用算 token')}</td></tr>
+          <tr><td><b>{L(lang,'When something breaks','Bila rosak','坏了怎么办')}</b></td><td>{L(lang,'Cross-border return, weeks without the unit','Pemulangan merentas sempadan, berminggu tanpa unit','跨境寄修，几周没有机器用')}</td><td>{L(lang,'KSTS in Sabah: first-line support, spare parts, 12-month warranty','KSTS di Sabah: sokongan barisan pertama, alat ganti, jaminan 12 bulan','沙巴 KSTS：一线支持、备件、12 个月质保')}</td></tr>
+          <tr><td><b>{L(lang,'Invoice and tax','Invois dan cukai','发票与税')}</b></td><td>{L(lang,'Import, customs and an overseas payment','Import, kastam dan pembayaran luar negara','进口、报关、境外付款')}</td><td>{L(lang,'A Malaysian invoice; KSTS handles SST','Invois Malaysia; KSTS menguruskan SST','马来西亚本地发票，KSTS 处理 SST')}</td></tr>
+          <tr><td><b>{L(lang,'Year 2 and year 3','Tahun kedua dan ketiga','第二、三年')}</b></td><td>{L(lang,'Unknown; app subscriptions and prices change','Tidak diketahui; langganan aplikasi dan harga berubah','不确定，App 订阅和价格都会变')}</td><td>{L(lang,'A stated annual service fee; on-device work keeps running if you do not renew','Yuran perkhidmatan tahunan yang dinyatakan; kerja dalam kotak terus berjalan jika tidak diperbaharui','明确写出的年服务费；不续费，本机功能照常跑')}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:18px">{L(lang,
+      'We are not claiming the hardware is unique — it is not. The difference is the configuration, the language, the local support and the data boundary: the parts a product listing cannot show you.',
+      'Kami tidak mendakwa perkakasannya unik — ia tidak unik. Bezanya ialah konfigurasi, bahasa, sokongan tempatan dan sempadan data: bahagian yang tidak dapat ditunjukkan oleh senarai produk.',
+      '我们没说这台硬件独一无二——它不是。差别在配置、语言、本地支持和数据边界：这些是商品详情页给你看不了的部分。')}</p>
+    <div class="sec-head" style="margin-top:44px">
+      <p class="eyebrow">{L(lang,'Six questions','Enam soalan','六个问题')}</p>
+      <h2>{L(lang,'Ask any seller these six — including us','Tanya mana-mana penjual enam soalan ini — termasuk kami','拿这六个问题去问任何卖家，包括我们')}</h2>
+    </div>
+    <div class="grid-2" style="gap:20px 44px">
+      <ul class="checks" style="margin:0">
+        <li>{L(lang,'Who configures it for my documents and templates?','Siapa yang mengkonfigurasinya untuk dokumen dan templat saya?','谁按我的文档和模板把它配好？')}</li>
+        <li>{L(lang,'Who trains my staff, in Bahasa Malaysia, on site?','Siapa yang melatih kakitangan saya, dalam Bahasa Malaysia, di tapak?','谁用马来文、到我厂里培训我的员工？')}</li>
+        <li>{L(lang,'Where do my contracts and meeting recordings go?','Ke mana kontrak dan rakaman mesyuarat saya pergi?','我的合同和会议录音去了哪里？')}</li>
+      </ul>
+      <ul class="checks" style="margin:0">
+        <li>{L(lang,'What exactly do I pay in year two and year three?','Apakah sebenarnya yang saya bayar pada tahun kedua dan ketiga?','第二、三年我到底要付多少钱？')}</li>
+        <li>{L(lang,'Who answers the phone when it stops working?','Siapa yang menjawab telefon apabila ia berhenti berfungsi?','它坏了，电话打给谁？')}</li>
+        <li>{L(lang,'If I stop paying, can I still take my dossiers with me?','Jika saya berhenti membayar, bolehkah saya masih membawa dosier saya?','我不再付费，我的档案还能不能拿走？')}</li>
+      </ul>
+    </div>
+    <p class="small" style="margin-top:18px">{L(lang,
+      'If another seller answers all six, compare on price. If not, the saving is in the wrong place.',
+      'Jika penjual lain menjawab kesemuanya, bandingkan harga. Jika tidak, penjimatan itu berada di tempat yang salah.',
+      '如果别家六个问题都答得上，那就比价格。答不上，省下的钱就省错了地方。')}</p>
+  </div>
+</section>
+
 <section class="alt">
   <div class="wrap">
     <div class="sec-head">
