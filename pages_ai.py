@@ -128,17 +128,35 @@ def ai(lang):
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">{L(lang,'Before you compare prices','Sebelum anda bandingkan harga','比价之前')}</p>
-      <h2>{L(lang,'You can price the hardware online. That is not what you are buying.','Anda boleh semak harga perkakasan dalam talian. Itu bukan yang anda beli.','硬件价格网上都能查。你买的不是硬件。')}</h2>
+      <h2>{L(lang,'Same class of box. A different brain inside.','Kotak kelas sama. Otak yang berbeza di dalam.','同样是算力盒子，里面装的东西不一样。')}</h2>
       <p class="lead">{L(lang,
-        'Search Taobao, JD or Amazon and you will find compact computers and “AI boxes” at many prices. Compare them — then compare what actually arrives: configured for whose work, in whose language, supported by whom, and what happens to your files.',
-        'Cari di Taobao, JD atau Amazon dan anda akan jumpa komputer padat serta “kotak AI” pada pelbagai harga. Bandingkannya — kemudian bandingkan apa yang sebenarnya tiba: dikonfigurasi untuk kerja siapa, dalam bahasa siapa, disokong oleh siapa, dan apa yang berlaku kepada fail anda.',
-        '在淘宝、京东、亚马逊搜一圈，你一定能找到各种价位的小主机和“AI 盒子”。尽管去比——然后再比一件事：到手的东西是为谁的工作配好的、说谁的语言、出了问题谁管、你的文件去了哪里。')}</p>
+        'Search Taobao, JD or Amazon and you will find compact computers and “AI boxes” at many prices. The processor and memory are commodity — anyone can price them. What is not commodity is what sits on top: the method, the skills, and the ability to turn a new job into a new skill.',
+        'Cari di Taobao, JD atau Amazon dan anda akan jumpa komputer padat serta “kotak AI” pada pelbagai harga. Pemproses dan memori ialah komoditi — sesiapa boleh semak harganya. Yang bukan komoditi ialah apa yang duduk di atasnya: kaedah, kemahiran, dan keupayaan menukar kerja baharu menjadi kemahiran baharu.',
+        '在淘宝、京东、亚马逊搜一圈，你一定能找到各种价位的小主机和“AI 盒子”。处理器和内存是标准件——谁都能查价。不是标准件的，是上面那层：方法论、技能，以及把一件新活变成新技能的能力。')}</p>
+    </div>
+    <div class="grid-3" style="margin-bottom:26px">
+      <article class="card">
+        <p class="tag">{L(lang,'01 · Method','01 · Kaedah','01 · 方法论')}</p>
+        <h3>{L(lang,'Method, not prompts','Kaedah, bukan prompt','方法论，不是提示词')}</h3>
+        <p>{L(lang,'A mill runs on routines: the morning position, the minutes, the site report, the quotation, the repair history. Each is a defined procedure with inputs, outputs and checks — not a blank chat where the answer depends on who typed the question.','Kilang berjalan atas rutin: kedudukan pagi, minit mesyuarat, laporan tapak, sebut harga, sejarah pembaikan. Setiap satu ialah prosedur yang ditetapkan dengan input, output dan semakan — bukan chat kosong yang jawapannya bergantung pada siapa yang menaip.','油厂靠一套套流程运转：晨报、会议纪要、现场报告、报价、维修记录。每一件都有明确的输入、输出和检查项——不是打开一个空白对话框，答案取决于今天是谁在问。')}</p>
+      </article>
+      <article class="card">
+        <p class="tag">{L(lang,'02 · Skills','02 · Kemahiran','02 · 技能库')}</p>
+        <h3>{L(lang,'A skill library, not a blank app','Pustaka kemahiran, bukan aplikasi kosong','技能库，不是一个空 App')}</h3>
+        <p>{L(lang,'Document and drawing reading, voice transcription, Word/PDF/Excel output, three-language consistency and maintenance memory are installed and configured for your templates before delivery.','Pembacaan dokumen dan lukisan, transkripsi suara, output Word/PDF/Excel, ketekalan tiga bahasa dan memori penyelenggaraan dipasang serta dikonfigurasi untuk templat anda sebelum penghantaran.','读文档图纸、语音转写、出 Word/PDF/Excel、三语口径一致、维修记忆，交付前就装好，并按你的模板配好。')}</p>
+      </article>
+      <article class="card">
+        <p class="tag">{L(lang,'03 · It learns','03 · Ia belajar','03 · 会学习')}</p>
+        <h3>{L(lang,'It learns new agent skills','Ia belajar kemahiran ejen baharu','它会学新的智能体技能')}</h3>
+        <p>{L(lang,'When a new recurring job appears, the working procedure is written as a new agent skill, tested on real cases, reviewed and versioned. The next time anyone asks, the box follows the same steps — no waiting for a vendor release.','Apabila kerja berulang baharu muncul, prosedur kerjanya ditulis sebagai kemahiran ejen baharu, diuji pada kes sebenar, disemak dan diberi versi. Kali seterusnya sesiapa bertanya, kotak mengikut langkah yang sama — tanpa menunggu keluaran vendor.','出现新的重复性工作，就把做对的步骤写成一项新技能，用真实案例测过、复核后留版本。下次任何人再问，盒子按同一套步骤执行——不用等厂商发新版。')}</p>
+      </article>
     </div>
     <div class="table-wrap">
       <table>
         <thead><tr><th>{L(lang,'What you are comparing','Apa yang dibandingkan','比什么')}</th><th>{L(lang,'A box bought online','Kotak yang dibeli dalam talian','网上买一台盒子')}</th><th>{L(lang,'KSTS assistant','Pembantu KSTS','KSTS 助理')}</th></tr></thead>
         <tbody>
           <tr><td><b>{L(lang,'What arrives','Apa yang tiba','到手是什么')}</b></td><td>{L(lang,'Hardware, a manual, maybe a trial account','Perkakasan, manual, mungkin akaun percubaan','硬件、说明书，也许一个试用账号')}</td><td>{L(lang,'The same class of hardware, plus skills configured for mill work and your templates','Perkakasan kelas sama, ditambah kemahiran yang dikonfigurasi untuk kerja kilang dan templat anda','同类硬件，加上按油厂工作配好的技能和你的模板')}</td></tr>
+          <tr><td><b>{L(lang,'A new recurring job','Kerja berulang baharu','来了新活')}</b></td><td>{L(lang,'You rewrite the prompt; the answer depends on who asks','Anda tulis prompt baharu; jawapan bergantung pada siapa bertanya','每次重写提示词，答得好不好看人')}</td><td>{L(lang,'Saved as a skill with steps and checks; the same result next time','Disimpan sebagai kemahiran dengan langkah dan semakan; hasil sama lain kali','固化成技能，带步骤和校验，下次结果一致')}</td></tr>
           <tr><td><b>{L(lang,'Who sets it up','Siapa yang menyediakannya','谁来装')}</b></td><td>{L(lang,'You, or whoever your IT person can find on a forum','Anda, atau sesiapa yang dicari pasukan IT anda di forum','你自己，或 IT 同事在网上找教程')}</td><td>{L(lang,'KSTS: one week of setup, half-day commissioning, 30-day review','KSTS: seminggu persediaan, pentauliahan separuh hari, semakan 30 hari','KSTS：一周配置、半天上线、30 天复盘')}</td></tr>
           <tr><td><b>{L(lang,'Language','Bahasa','语言')}</b></td><td>{L(lang,'English or Chinese interface; Bahasa Malaysia rarely supported','Antara muka Inggeris atau Cina; Bahasa Malaysia jarang disokong','英文或中文界面，几乎不支持马来文')}</td><td>{L(lang,'English, Bahasa Malaysia and Chinese, including the documents it produces','Inggeris, Bahasa Malaysia dan Cina, termasuk dokumen yang dihasilkan','英文、马来文、中文，连产出的文档也是')}</td></tr>
           <tr><td><b>{L(lang,'Mill context','Konteks kilang','油厂场景')}</b></td><td>{L(lang,'Generic chat: no POME, MPOB, DOSH or estate workflow','Chat generik: tiada POME, MPOB, DOSH atau aliran kerja estet','通用聊天，不懂 POME、MPOB、DOSH 和园丘流程')}</td><td>{L(lang,'Reports, minutes, drawings, quotations and maintenance history built around a mill','Laporan, minit mesyuarat, lukisan, sebut harga dan sejarah penyelenggaraan dibina untuk kilang','报告、纪要、图纸、报价、维修历史，都按油厂的做法搭')}</td></tr>
