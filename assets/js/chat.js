@@ -26,6 +26,7 @@
     escAlt: "或直接发邮件：",
     typing: "正在输入",
     errNet: "网络不可用，已切换为本地知识库回答。",
+    errFail: "网络连接失败，请稍后重试，或直接发邮件到 ",
     waitHuman: "已转给 KSTS 工程师。你继续在这里留言即可，回复会直接显示在这个窗口。",
     handoff: "已通知工程师，请稍等。",
     humanTag: "工程师",
@@ -49,6 +50,7 @@
     escAlt: "Atau e-mel terus: ",
     typing: "menaip",
     errNet: "Rangkaian tiada — dijawab daripada pangkalan pengetahuan tempatan.",
+    errFail: "Sambungan gagal — cuba lagi, atau e-mel ",
     waitHuman: "Telah dipindahkan kepada jurutera KSTS. Teruskan menulis di sini — balasan muncul dalam tetingkap ini.",
     handoff: "Jurutera dimaklumkan, sekejap.",
     humanTag: "Jurutera",
@@ -72,6 +74,7 @@
     escAlt: "Or email directly: ",
     typing: "typing",
     errNet: "Network unavailable — answered from the local knowledge base.",
+    errFail: "Connection failed — please try again, or email ",
     waitHuman: "Passed to our engineer. Keep writing here — the reply appears in this window.",
     handoff: "Engineer notified, one moment.",
     humanTag: "Engineer",
@@ -427,21 +430,38 @@
     text = (text || "").trim();
     if (!text) return;
     add("me", text);
-    if (!ackSent) {
-      ackSent = true;
-      try { localStorage.setItem(ackKey, "1"); } catch (e) {}
-      add("bot", ACK);
-    }
-    /* 2026-11-17 老唐定：AI 只回这一句，不再作答，后面全部转人工 */
-    if (!endpoint) { add("bot", T.waitHuman); return; }
-    if (mode === "human") {
-      api("/chat", { conv: convId, message: text, lang: ZH ? "zh" : (MS ? "ms" : "en") }).catch(function () {});
-      startPoll();
+    var lang = ZH ? "zh" : (MS ? "ms" : "en");
+    if (!endpoint) {
+      /* 2026-12-13: 入口不可达时必须出声，不能静默没反应 */
+      if (!answerFor(text)) add("bot", T.errFail + EMAIL);
       return;
     }
-    api("/handoff", { conv: convId, message: text, lang: ZH ? "zh" : (MS ? "ms" : "en") })
-      .then(function () { mode = "human"; add("bot", T.waitHuman); startPoll(); })
-      .catch(function () { add("bot", T.waitHuman); });
+    /* 明确要人（按钮/关键词）或已人工接管：走 relay，等真人回 */
+    if (mode === "human" || HUMAN_RE.test(text)) {
+      handoff(text);
+      return;
+    }
+    /* 2026-12-13: 默认先问 AI，AI 答不了才转人工（此前首条一律转人工=访客看不到答案） */
+    typing(true);
+    api("/chat", { conv: convId, message: text, lang: lang })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        typing(false);
+        if (j && j.reply) add("bot", j.reply);
+        if (j && j.mode === "human") { mode = "human"; add("bot", T.waitHuman); }
+        else if (!j || (!j.reply && !j.waiting)) {
+          if (!answerFor(text)) add("bot", T.errFail + EMAIL);
+        }
+        if (j && (j.escalate || j.wants_human)) {
+          add("bot", T.waitHuman);
+          mode = "human";
+        }
+        startPoll();
+      })
+      .catch(function () {
+        typing(false);
+        if (!answerFor(text)) add("bot", T.errFail + EMAIL);
+      });
   }
 
   function openPanel() {
