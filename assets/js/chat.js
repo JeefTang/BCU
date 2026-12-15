@@ -133,7 +133,7 @@
       ms: "CHP hidrogen, 5.5–100 kW: biometana 97% dalam botol — atau biogas mentah 60% dengan penulenan bersepadu di hadapan — dibentuk semula di tapak menjadi hidrogen dan ditukar oleh sel bahan api.\nOutput: 42% elektrik (dijamin, LHV), 43% haba boleh pulih pada 60–70 °C, 0.24 Nm³ bahan api per kWh keluar, jumlah kecekapan kira-kira 85%.\nTiada nyalaan di tempat guna: kira-kira 55 dB(A), NOx = 0, SOx = 0, zarah = 0, air satu-satunya hasil sampingan.\nIa bersaing dengan diesel pada RM 0.90–1.30/kWh di Sabah luar grid, bukan tarif grid bersubsidi.",
       zh: "氢能热电联供 5.5–100 kW：瓶装 97% 生物天然气，或 60% 原沼气配一体化前端净化，现场重整制氢，由燃料电池转换。\n输出：42% 电（LHV 保证）、43% 可回收 60–70 °C 热水、每送出 1 kWh 耗 0.24 Nm³ 燃料，综合效率约 85%。\n使用点无明火：约 55 dB(A)，NOx = 0、SOx = 0、粉尘 = 0，唯一副产物是水。\n它对标的是沙巴离网柴油电价的 RM 0.90–1.30/kWh，不是补贴后的电网电价。" },
 
-    { id: "hchp_price", k: ["price", "cost", "how much", "rm", "budget", "价格", "多少钱", "报价", "harga", "kos"],
+    { id: "hchp_price", k: ["price", "cost", "how much", "rm", "budget", "价格", "多少钱", "报价", "harga", "kos", "hydrogen", "chp", "fuel cell", "氢能", "热电联供"],
       en: "Published FOB prices:\nHydrogen CHP — RM 10,000/kW for bottled 97% biomethane, RM 19,500/kW for raw 60% biogas with integrated purification (installation excluded). Examples: 10 kW → RM 100,000 / RM 195,000; 50 kW → RM 500,000 / RM 975,000; 100 kW → RM 1,000,000 / RM 1,950,000.\nGas engines, upgrading plants and bio-CNG are quoted per site from gas data — the site does not publish those prices. Send flow, methane content and H₂S and you get a budgetary number.",
       ms: "Harga FOB yang diterbitkan:\nCHP hidrogen — RM 10,000/kW untuk biometana 97% dalam botol, RM 19,500/kW untuk biogas mentah 60% dengan penulenan bersepadu (pemasangan tidak termasuk). Contoh: 10 kW → RM 100,000 / RM 195,000; 50 kW → RM 500,000 / RM 975,000; 100 kW → RM 1,000,000 / RM 1,950,000.\nEnjin gas, loji peningkatan dan bio-CNG dinilai per tapak daripada data gas — laman ini tidak menerbitkan harga tersebut. Hantar aliran, kandungan metana dan H₂S untuk angka anggaran.",
       zh: "站上公开的 FOB 价格：\n氢能热电联供——瓶装 97% 生物天然气 RM 10,000/kW；60% 原沼气含一体化净化 RM 19,500/kW（不含安装）。示例：10 kW → RM 10 万 / 19.5 万；50 kW → RM 50 万 / 97.5 万；100 kW → RM 100 万 / 195 万。\n燃气机组、提纯站、Bio-CNG 按现场气价单独报价，站上不公布——给气量、甲烷含量与 H₂S，我们回预算价。" },
@@ -189,16 +189,26 @@
     return (s || "").toLowerCase().replace(/[，。？、；：！（）]/g, " ").replace(/\s+/g, " ").trim();
   }
   function match(text) {
+    // 2026-12-15 收紧：此前命中任意一个泛词（price / size / engine / tool…）就套固定答案，
+    // 访客稍一具体就答偏。现在要求：至少 2 个不同关键词命中；长句需 3 个；
+    // 命中词总长度 >= 6 且占问句 30% 以上。不够格的交给大模型（KB 仅作兜底）。
     var q = norm(text), best = null, bestScore = 0;
+    if (!q || q.length > 160) return null;
     for (var i = 0; i < KB.length; i++) {
-      var s = 0, k = KB[i].k;
+      var hits = 0, s = 0, seen = {}, k = KB[i].k;
       for (var j = 0; j < k.length; j++) {
-        var kw = k[j].toLowerCase();
-        if (q.indexOf(kw) !== -1) s += kw.length > 4 ? 2 : 1;
+        var kw = (k[j] || "").toLowerCase().trim();
+        if (kw && !seen[kw] && q.indexOf(kw) !== -1) {
+          seen[kw] = 1; hits++; s += kw.length;
+        }
       }
+      if (hits < 2) continue;
+      if (q.length > 60 && hits < 3) continue;
+      if (s < 6) continue;
+      if (s / q.length < 0.3) continue;
       if (s > bestScore) { bestScore = s; best = KB[i]; }
     }
-    return bestScore >= 1 ? best : null;
+    return best;
   }
   var HUMAN_RE = /human|engineer|sales|person|call me|contact me|工程师|人工|销售|联系我|转人工|真人|jurutera|manusia|hubungi saya/i;
   function textOf(hit) {
